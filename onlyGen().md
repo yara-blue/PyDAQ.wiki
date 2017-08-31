@@ -12,15 +12,30 @@ Or (when there are multiple input channels) as a list.
 		
 A closer range between max and min measurable voltages gives a smaller error in the measurements.
 
-## Examples:
+### Examples:
 using a list: `pd.onlyGen(["myDAQ1/ai1", "myDAQ1/ao0"], outputShape)`
 
 or a string of inputchannels: `pd.onlyGen("myDAQ1/ao1", outputShape)`
 
 or optional arguments, (these are their default values):
 ```
-pd.onlyGen("myDAQ1/ao1", outputShape, samplerate=1000, maxMeasure=[10,10], minMeasure=[-10,-10])
-pd.onlyGen("myDAQ1/ao1", outputShape, samplerate=1000, maxMeasure=10, minMeasure=-10, plot=True, saveData=True)
+pd.onlyGen("myDAQ1/ao1", outputPattern , samplerate=1000, maxMeasure=[10,10], minMeasure=[-10,-10])
+pd.onlyGen("myDAQ1/ao1", outputPattern , samplerate=1000, maxMeasure=10, minMeasure=-10, plot=True, saveData=True)
 ```
 
-### complete example
+### Complete example
+```
+outputChannel1 = np.sin(np.linspace(0, 2*np.pi, num =1000, endpoint=False, dtype=np.float64))
+outputChannel2 = np.cos(np.linspace(0, 2*np.pi, num =1000, endpoint=False, dtype=np.float64))
+outputPattern = outputChannel1 + outputChannel2 
+
+pd = pd.PyDAQ()
+
+#configure
+pd.setFileOptions(name="testData", format="csv")
+pd.onlyGen(["myDAQ1/ao0", "myDAQ1/ao0"], outputPattern , samplerate=1000, maxMeasure=10, minMeasure=-10, plot=True, saveData=True)
+
+pd.begin()
+pd.menu()
+pd.end()	
+```
