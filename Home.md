@@ -9,7 +9,7 @@ For this one of the functions below is used to configure what operation or combi
 * [[AquireAndGen()|AquireAndGen()]]
 * [[onlyFeedback()|onlyFeedback()]]
 
-Optionally these functions can be ran then:
+Optionally these functions can be ran before begin:
 * [[setCustomPlot()|setCustomPlot()]]
 * [[setFileOptions()|setFileOptions()]]
 
