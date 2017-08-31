@@ -13,17 +13,21 @@ pd.menu()
 pd.end()	
 ```
 ### Documentation
-One of these functions is always needed
+Every program always requires 4 functions and 5 lines. You always need to create a new PyDAQ object, then you need to set what operation or combination of operation you want to do with the mydaq (aquire, gen, feedback).
+
+For this one of the functions below is used to configure what operation or combination of operations will be executed after begin has ran.
+
+_You may only use one of these functions_.
 * [[onlyAquire()|onlyAquire()]]
 * [[onlyGen()|onlyGen()]]
 * [[AquireAndGen()|AquireAndGen()]]
 * [[onlyFeedback()|onlyFeedback()]]
 
-These functions are optional
+Optionally these functions can be ran then:
 * [[setCustomPlot()|setCustomPlot()]]
 * [[setFileOptions()|setFileOptions()]]
 
-Finally the functions below control the flow of the program
+Finally all these functions are needed to start, keep it running and stop the program. you must run these functions after the above.
 * [[begin()|begin()]]
 * [[menu()|menu()]]
 * [[end()|end()]]
