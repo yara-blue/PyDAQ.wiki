@@ -13,4 +13,17 @@ pd.menu()
 pd.end()	
 ```
 ### Documentation
-[[onlyAquire|WikiLink]]
+One of these functions is always needed
+* [[onlyAquire()|onlyAquire()]]
+* [[onlyGen()|onlyGen()]]
+* [[AquireAndGen()|AquireAndGen()]]
+* [[onlyFeedback()|onlyFeedback()]]
+
+These functions are optional
+* [[setCustomPlot()|setCustomPlot()]]
+* [[setFileOptions()|setFileOptions()]]
+
+Finally the functions below control the flow of the program
+* [[begin()|begin()]]
+* [[menu()|menu()]]
+* [[end()|end()]]
