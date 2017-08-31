@@ -13,3 +13,4 @@ pd.menu()
 pd.end()	
 ```
 ### Documentation
+[[onlyAquire|WikiLink]]
