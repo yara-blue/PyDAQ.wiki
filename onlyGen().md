@@ -1,26 +1,40 @@
-Configure the mydaq to generate signals only, it will loop over the provided samples. This function requires two arguments:
-1. either a list of outputChannels as strings or a string of the outputChannels
-1. a numpy array of dtype np.float64 of samples that should be generated. If more then one channel is controlled still one array needs to be passed however it should contain the data for all the channels after each other. For example: [ 0, 0, 0, 1, 1, 1, 2, 2, 2] while using 3 channels would mean that only zeros would be written to the first channel, only ones to the second and only two's to the third channel.
+PyDAQ.onlyGen(outputChannels, outputShape, samplerate=1000, maxGen=[10,10], minGen=[-10,-10])
 
-For the mydaq the available output channels are: _myDAQ1/ao1_ and _myDAQ1/ao0_
+Configure the mydaq to generate signals only.
 
-Optionally the samplerate, maxMeasurable voltage and minMeasurable
-voltage van be set as keyword arguments. MaxMeasure and minMeasure 
-can be passed as a single number, in which case the value is applied 
-to both all if there are multiple. 
-Or (when there are multiple input channels) as a list.
-		
-A closer range between max and min measurable voltages gives a smaller error in the measurements.
+***
+**Parameters**
 
-### Examples:
-using a list: `pd.onlyGen(["myDAQ1/ai1", "myDAQ1/ao0"], outputShape)`
+**outputChannels** : _string_ or _list of strings_
 
-or a string of inputchannels: `pd.onlyGen("myDAQ1/ao1", outputShape)`
+Channels to generate signal on, as either a single string or a python list of strings. For the mydaq the available input channels are: _myDAQ1/ao1_ and _myDAQ1/ao0_
 
-or optional arguments, (these are their default values):
+**outputShape** : _numpy array_
+
+Signal to generate on the outputChannel(s). When all the data from the array has been output by the daq it starts again at the beginning. When using multiple channels take care that the array is divided over the channels For example passing the array: [ 0, 0, 0, 1, 1, 1, 2, 2, 2] while using 3 channels would mean that only zeros would be written to the first channel, only ones to the second and only two's to the third channel.
+
+**samplerate** : _number_
+
+The sample-rate or frequency in number of data points to generate per second. Defaults to 1000.
+
+**maxGen** : _number_ or _list of 2 numbers_
+
+The maximum value to generate. You can always pass a single number however if acquiring from 2 channels a list of two numbers can be passed. The order of the numbers corresponds with the order of the channels in the first argument. A smaller range between min and max-Gen gives more accurate signal generation. Defaults to 10. 
+
+**minGen** : _number_ or _list of 2 numbers_
+
+The minimum value to generate. You can always pass a single number however if acquiring from 2 channels a list of two numbers can be passed. The order of the numbers corresponds with the order of the channels in the first argument. Defaults to -10. 
+***
+
+### Example Usage:
+using a list of outputchannels: `pd.onlyGen(["myDAQ1/ai1", "myDAQ1/ao0"], outputShape)`
+
+using a string for one outputchannel: `pd.onlyGen("myDAQ1/ao1", outputShape)`
+
+using optional arguments:
 ```
-pd.onlyGen("myDAQ1/ao1", outputPattern , samplerate=1000, maxMeasure=[10,10], minMeasure=[-10,-10])
-pd.onlyGen("myDAQ1/ao1", outputPattern , samplerate=1000, maxMeasure=10, minMeasure=-10, plot=True, saveData=True)
+pd.onlyGen("myDAQ1/ao1", outputPattern , samplerate=400, maxGen=[2,8], minGen=[-1,5])
+pd.onlyGen("myDAQ1/ao1", outputPattern , samplerate=900, maxGen=3, minGen=0)
 ```
 
 ### Complete example
@@ -32,8 +46,7 @@ outputPattern = outputChannel1 + outputChannel2
 pd = pd.PyDAQ()
 
 #configure
-pd.setFileOptions(name="testData", format="csv")
-pd.onlyGen(["myDAQ1/ao0", "myDAQ1/ao0"], outputPattern , samplerate=1000, maxMeasure=10, minMeasure=-10, plot=True, saveData=True)
+pd.onlyGen(["myDAQ1/ao0", "myDAQ1/ao0"], outputPattern , samplerate=1000, maxGen=10, minGen=-10)
 
 pd.begin()
 pd.menu()
