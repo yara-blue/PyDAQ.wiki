@@ -1,6 +1,6 @@
 PyDAQ.onlyGen(outputChannels, outputShape, samplerate=1000, maxGen=[10,10], minGen=[-10,-10])
 
-Configure the mydaq to generate signals only.
+Configure the mydaq to generate signal(s) only.
 
 ***
 **Parameters**
