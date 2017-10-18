@@ -55,7 +55,7 @@ using a string for one input channels and output channel : `pd.aquireAndGen("myD
 using optional arguments:
 ```
 pd.aquireAndGen("myDAQ1/ai1", ["myDAQ1/ao1", "myDAQ1/ao0"], outputPattern , samplerate=500, maxMeasure=[2,5], minMeasure=[-5,-8])
-
+```
 
 Note: specifying False for both _plot_ and _saveData_ makes the function give no output and thus effectively useless.
 
