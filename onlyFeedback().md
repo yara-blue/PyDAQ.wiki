@@ -11,19 +11,19 @@ Channels to acquire data from, as either a single string or a python list of str
 
 **outputChannels** : _string_ or _list of strings_
 
-Channels to generate signal(s) on, as either a single string or a python list of strings. For the mydaq the available input channels are: _myDAQ1/ao1_ and _myDAQ1/ao0_
+Channels to generate feedback signal(s) on, as either a single string or a python list of strings. For the mydaq the available input channels are: _myDAQ1/ao1_ and _myDAQ1/ao0_
 
 **plot** : _bool_
 
-Whether to show a live updating plot of the signal(s), use [[setCustomPlot()|setCustomPlot()]] to pass a custom plot function for the live plot. Defaults to true.
+Whether to show a live updating plot of the input signal(s), use [[setCustomPlot()|setCustomPlot()]] to pass a custom plot function for the live plot. Defaults to true.
 
 **saveData** : _bool_
 
-Whether to save the data to a file, use [[setFileOptions()|setFileOptions()]] to specify where the plot is saved and in what format it is saved. Defaults to true.
+Whether to save the input data to a file, use [[setFileOptions()|setFileOptions()]] to specify where the plot is saved and in what format it is saved. Defaults to true.
 
 **samplerate** : _number_
 
-The sample-rate or frequency in number of measurements per second. Defaults to 1000.
+The sample-rate or frequency of the measurements in number of measurements per second. The last data of a measurement is used for the feedback. The latency of the feedback (time between measuring and output) is not decreased by increasing the samplerate. Defaults to 1000.
 
 **maxMeasure** : _number_ or _list of 2 numbers_
 
