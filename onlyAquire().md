@@ -3,12 +3,11 @@ PyDAQ.onlyAquire(inputChannels, plot=True, saveData=True, samplerate=1000, maxMe
 Configures the mydaq to aquire signals only
 
 ***
-
 **Parameters**
 
-**inputChannels** : _string _or _list of strings_
+**inputChannels** : _string_ or _list of strings_
 
-Which channels acquire data from, as either a single string or a python list of strings. For the mydaq the available input channels are: _myDAQ1/ai1_ and _myDAQ1/ai0_
+Channels to acquire data from, as either a single string or a python list of strings. For the mydaq the available input channels are: _myDAQ1/ai1_ and _myDAQ1/ai0_
 
 **plot** : _bool_
 
@@ -40,10 +39,10 @@ A closer range between max and min measurable voltages gives a smaller error in 
 
 ***
 
-## Examples:
+### Example usage:
 using a list of inputchannels: `pd.onlyAquire(["myDAQ1/ai1", "myDAQ1/ai0"])`
 
-using a string of inputchannels: `pd.onlyAquire("myDAQ1/ai1")`
+using a string for one inputchannels: `pd.onlyAquire("myDAQ1/ai1")`
 
 using optional arguments:
 ```
@@ -52,3 +51,16 @@ pd.onlyAquire("myDAQ1/ai1", samplerate=800, maxMeasure=2, minMeasure=-3, plot=Fa
 ```
 
 Note: specifying False for both _plot_ and _saveData_ makes the function give no output and thus effectively useless.
+
+### Complete example
+```
+pd = pd.PyDAQ()
+
+#configure
+pd.setFileOptions(name="test", format="csv")
+pd.onlyAquire(["myDAQ1/ai0", "myDAQ1/ai0"], samplerate=800, maxMeasure=2, minMeasure=-2, plot=False, saveData=True)
+
+pd.begin()
+pd.menu()
+pd.end()	
+```
