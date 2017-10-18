@@ -48,24 +48,28 @@ A closer range between max and min measurable voltages gives a smaller error in 
 ***
 
 ### Example usage:
-using a list of inputchannels: `pd.onlyAquire(["myDAQ1/ai1", "myDAQ1/ai0"])`
+using a list of input channels and one output channel: `pd.aquireAndGen(["myDAQ1/ai1", "myDAQ1/ai0"], "myDAQ1/ao0", outputPattern)`
 
-using a string for one inputchannels: `pd.onlyAquire("myDAQ1/ai1")`
+using a string for one input channels and output channel : `pd.aquireAndGen("myDAQ1/ai1", "myDAQ1/ai0", outputPattern )`
 
 using optional arguments:
 ```
-pd.onlyAquire("myDAQ1/ai1", samplerate=500, maxMeasure=[2,5], minMeasure=[-5,-8])
+pd.aquireAndGen("myDAQ1/ai1", ["myDAQ1/ao1", "myDAQ1/ao0"], outputPattern , samplerate=500, maxMeasure=[2,5], minMeasure=[-5,-8])
 
 
 Note: specifying False for both _plot_ and _saveData_ makes the function give no output and thus effectively useless.
 
 ### Complete example
 ```
+outputChannel1 = np.sin(np.linspace(0, 2*np.pi, num =1000, endpoint=False, dtype=np.float64))
+outputChannel2 = np.cos(np.linspace(0, 2*np.pi, num =1000, endpoint=False, dtype=np.float64))
+outputPattern = outputChannel1 + outputChannel2 
+
 pd = pd.PyDAQ()
 
 #configure
 pd.setFileOptions(name="test", format="csv")
-pd.onlyAquire(["myDAQ1/ai0", "myDAQ1/ai0"], samplerate=800, maxMeasure=2, minMeasure=-2, plot=False, saveData=True)
+pd.aquireAndGen(["myDAQ1/ai0", "myDAQ1/ai0"], ["myDAQ1/ao1", "myDAQ1/ao0"], outputPattern , samplerate=800, maxMeasure=2, minMeasure=-2, plot=False, saveData=True)
 
 pd.begin()
 pd.menu()
