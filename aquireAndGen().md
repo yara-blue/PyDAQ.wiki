@@ -1,4 +1,4 @@
-PyDAQ.AquireAndGen(inputChannels, outputChannels, outputShape, plot=True, saveData=True, samplerate=1000, maxMeasure=10, minMeasure=-10)
+PyDAQ.aquireAndGen(inputChannels, outputChannels, outputShape, plot=True, saveData=True, samplerate=1000, maxMeasure=10, minMeasure=-10)
 
 Configures the mydaq to aquire signal(s) while generating signal(s).
 
