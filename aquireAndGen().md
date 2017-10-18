@@ -19,7 +19,7 @@ Signal to generate on the outputChannel(s). When all the data from the array has
 
 **plot** : _bool_
 
-Whether to show a live updating plot of the signal(s), use [[setCustomPlot()|setCustomPlot()]] to pass a custom plot function for the live plot. Defaults to true.
+Whether to show a live updating plot of the input signal(s), use [[setCustomPlot()|setCustomPlot()]] to pass a custom plot function for the live plot. Defaults to true.
 
 **saveData** : _bool_
 
