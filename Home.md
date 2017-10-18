@@ -2,6 +2,8 @@ Welcome to the PyDAQ wiki! This module provides a high level interface to the my
 
 ### Example
 ```
+//This example reads data on input channel 1 and 2 of a mydaq it saves
+//the data in a csv file called testData.
 pd = pd.PyDAQ()
 
 #configure
