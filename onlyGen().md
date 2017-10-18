@@ -7,7 +7,7 @@ Configure the mydaq to generate signal(s) only.
 
 **outputChannels** : _string_ or _list of strings_
 
-Channels to generate signal on, as either a single string or a python list of strings. For the mydaq the available input channels are: _myDAQ1/ao1_ and _myDAQ1/ao0_
+Channels to generate signal(s) on, as either a single string or a python list of strings. For the mydaq the available input channels are: _myDAQ1/ao1_ and _myDAQ1/ao0_
 
 **outputShape** : _numpy array_
 
