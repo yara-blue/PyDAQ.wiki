@@ -1,6 +1,6 @@
 PyDAQ.onlyAquire(inputChannels, plot=True, saveData=True, samplerate=1000, maxMeasure=[10,10], minMeasure=[-10,-10])
 
-Configures the mydaq to aquire signal(s) only
+Configures the mydaq to aquire signal(s) only.
 
 ***
 **Parameters**
