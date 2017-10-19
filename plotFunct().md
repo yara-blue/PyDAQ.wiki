@@ -14,9 +14,9 @@ for more information on pipes see the python documentation  [[17.2.1.3. Exchangi
 **stop** : _multiprocessing.Event_
 
 A special Boolean that is shared by all parallel functions in PyDAQ, if the program shuts down it is set to true. You can make your plot function close with the rest of the program by checking every once in a while if it is still false. You check that by using `stop.is_set()` this returns true if stop is still true and false if not. An easy way to make your function close with the rest of the program is by using `while(not stop.is_set()):` instead of `while(True):`.
-
+***
 ### Examples of custom plot functions:
-The below function plots data from one channel. It uses waitForData, setupLivePlot, updateLivePlot from plotThread and circularNumpyBuffer from circBuff. 
+The below function plots data from one channel it is a bit simpler then the default plotfunction used. It uses waitForData, setupLivePlot, updateLivePlot from plotThread and circularNumpyBuffer from circBuff. 
 ```
 def plotFunct(read_end, stop):
 	#this buffer is used to keep the last 10000 points
@@ -121,53 +121,67 @@ def plot(read_end, stop):
 		#or done other things with the interface
 		plt.pause(0.000000000001)
 ```
-
-### Complete examples
+***
+### Complete example
 ```
 import pyMyDAQ as pd
-import numpy as np
 
-def transferFunct(buffer,lastFeedback):
-	if buffer[-1]<4: return np.array([6])
-	if buffer[-1]>6: return np.array([4])
-	return np.array([3])
+from plotThread import waitForData, setupLivePlot, updateLivePlot
+from circBuff import circularNumpyBuffer
+
+import numpy as np
+from matplotlib import pyplot as plt
+
+def plotFunct(read_end, stop):
+	#this buffer is used to keep the last 10000 points
+	#that have been send from the mydaq for plotting
+	buffer = circularNumpyBuffer(10000, np.float64)
+	
+	#the x axis is just the number of points for now
+	x = np.linspace(0, 10000, num=10000)
+	lines = {} #stores the data all the lines
+	waitForData(read_end, stop)
+	data = read_end.recv()#get the data
+	buffer.append(data[:,0])  #append it to the buffer
+	
+	#Start the plot
+	fig = plt.figure()
+	ax = fig.add_subplot(1, 1, 1)
+	
+	#set things up for live plotting
+	cachedPlotData = setupLivePlot(ax, fig)
+
+	#add a new plot line (works just like plt.plot)
+	lines["plot1"], = ax.plot(buffer.access(), x[:len(buffer)])
+	
+	#keep updating the plot until the program stops
+	while(not stop.is_set()):
+		#if there is new data, update the x and y data of the plots
+		if(read_end.poll()):
+			data = read_end.recv()#get the data
+			buffer.append(data)
+			
+			#send all the data (that now includes the new
+			#data we recieved above ) to matplotlib. Do
+			#this for every plot
+			lines["plot1"].set_ydata(buffer.access())
+			lines["plot1"].set_xdata(x[:len(buffer)])
+
+			#update the view
+			updateLivePlot(cachedPlotData,ax, fig, lines)
+			
+		#give matplotlib time to check if the user has zoomed in 
+		#or done other things with the interface
+		plt.pause(0.000000000001)
 	
 if __name__ == '__main__':
 	pd = pd.PyDAQ()
 
 	#configure
-	pd.setFileOptions(name="testData", format="csv")
-	pd.onlyFeedback("myDAQ1/ai0","myDAQ1/ao0",transferFunct,samplerate=100)
+        pd.setsetCustomPlot(plotFunct)
+	pd.onlyAquire()("myDAQ1/ai0", samplerate=100)
 
 	pd.begin()
 	pd.menu()
 	pd.end()	
 ```
-```
-import pyMyDAQ as pd
-import numpy as np
-
-def transferFunct(buffer, feedbackSig):
-	V = buffer.access()[-1]
-	R = V/((5-V)/1000)
-	print("V: ",V,"R: ",R)
-	if(R > 822.5):
-		feedbackSig += 0.1
-	else:
-		feedbackSig -= 0.1
-	print("feedbackSig:",feedbackSig)
-	return feedbackSig
-	
-if __name__ == '__main__':
-	pd = pd.PyDAQ()
-
-	#configure
-	pd.setFileOptions(name="testData", format="csv")
-	pd.onlyFeedback("myDAQ1/ai0","myDAQ1/ao0",transferFunct,samplerate=100)
-
-	pd.begin()
-	pd.menu()
-	pd.end()	
-```
-
-
