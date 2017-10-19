@@ -7,17 +7,15 @@ Continuously execute a user specified function on measured samples and output th
 
 **inputChannels** : _string_ or _list of strings_
 
-Channels to acquire data from, as either a single string or a python list of strings. For the mydaq the available input channels are: _myDAQ1/ai1_ and _myDAQ1/ai0_
+Channel(s) to acquire data from, as either a single string or a python list of strings. For the mydaq the available input channels are: _myDAQ1/ai1_ and _myDAQ1/ai0_.
 
 **outputChannels** : _string_ or _list of strings_
 
-Channels to generate feedback signal(s) on, as either a single string or a python list of strings. For the mydaq the available input channels are: _myDAQ1/ao1_ and _myDAQ1/ao0_
+Channel(s) to generate feedback signal(s) on, as either a single string or a python list of strings. For the mydaq the available input channels are: _myDAQ1/ao1_ and _myDAQ1/ao0_.
 
 **transferFunct** : _function name_
 
-The name of the transfer function. The transfer function is ran every time a new data point is available. See  on how to create a transferefunction.
-
-This function needs The function needs to be defined in a scope accessible from the line where this 'onlyFeedback()' is. The function needs to have two arguments the first the 
+The name of the transfer function. The transfer function is ran every time a new data point is available. See [[transferFunct()|transferFunct()]]  on how to create a transfere function. The transfere function needs to be defined in a scope accessible from where you call the onlyFeedback() function.
 
 **plot** : _bool_
 
@@ -39,12 +37,65 @@ The maximum value expected to measure. You can always pass a single number howev
 
 The minimum value expected to measure. You can always pass a single number however if acquiring from 2 channels a list of two numbers can be passed. The order of the numbers corresponds with the order of the channels in the first argument. Defaults to -10. 
 
-Optionally the samplerate, maxMeasurable voltage and minMeasurable
-voltage van be set as keyword arguments. MaxMeasure and minMeasure 
-can be passed as a single number, in which case the value is applied 
-to both all if there are multiple. 
-Or (when there are multiple input channels) as a list.
-		
-A closer range between max and min measurable voltages gives a smaller error in the measurements.
-
 ***
+
+### Example usage:
+using a list of inputchannels: `pd.onlyFeedback(["myDAQ1/ai0", "myDAQ1/ai1"], "myDAQ1/ao1", transferFunct)`
+using a list of outputchannels: `pd.onlyFeedback("myDAQ1/ai0", ["myDAQ1/ao1", "myDAQ1/ao0"], transferFunct)`
+
+using optional arguments:
+```
+pd.onlyFeedback("myDAQ1/ai1", "myDAQ1/ao1",samplerate=500, maxMeasure=[2,5], minMeasure=[-5,-8])
+pd.onlyFeedback("myDAQ1/ai1", "myDAQ1/ao0", samplerate=800, maxMeasure=2, minMeasure=-3, plot=False, saveData=False)
+```
+
+### Complete examples
+```
+import pyMyDAQ as pd
+import numpy as np
+
+def transferFunct(buffer,lastFeedback):
+	if buffer[-1]<4: return np.array([6])
+	if buffer[-1]>6: return np.array([4])
+	return np.array([3])
+	
+if __name__ == '__main__':
+	pd = pd.PyDAQ()
+
+	#configure
+	pd.setFileOptions(name="testData", format="csv")
+	pd.onlyFeedback("myDAQ1/ai0","myDAQ1/ao0",transferFunct,samplerate=100)
+
+	pd.begin()
+	pd.menu()
+	pd.end()	
+```
+```
+import pyMyDAQ as pd
+import numpy as np
+
+def transferFunct(buffer, feedbackSig):
+	V = buffer.access()[-1]
+	R = V/((5-V)/1000)
+	print("V: ",V,"R: ",R)
+	if(R > 822.5):
+		feedbackSig += 0.1
+	else:
+		feedbackSig -= 0.1
+	print("feedbackSig:",feedbackSig)
+	return feedbackSig
+	
+if __name__ == '__main__':
+	pd = pd.PyDAQ()
+
+	#configure
+	pd.setFileOptions(name="testData", format="csv")
+	pd.onlyFeedback("myDAQ1/ai0","myDAQ1/ao0",transferFunct,samplerate=100)
+
+	pd.begin()
+	pd.menu()
+	pd.end()	
+```
+pd.menu()
+pd.end()	
+```
