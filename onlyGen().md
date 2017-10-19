@@ -33,8 +33,8 @@ using a string for one outputchannel: `pd.onlyGen("myDAQ1/ao1", outputShape)`
 
 using optional arguments:
 ```
-pd.onlyGen("myDAQ1/ao1", outputShape , samplerate=400, maxGen=[2,8], minGen=[-1,5])
-pd.onlyGen("myDAQ1/ao1", outputShape , samplerate=900, maxGen=3, minGen=0)
+pd.onlyGen("myDAQ1/ao1", outputShape, samplerate=400, maxGen=[2,8], minGen=[-1,5])
+pd.onlyGen("myDAQ1/ao1", outputShape, samplerate=900, maxGen=3, minGen=0)
 ```
 
 ### Complete example
