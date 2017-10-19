@@ -41,6 +41,7 @@ The minimum value expected to measure. You can always pass a single number howev
 
 ### Example usage:
 using a list of inputchannels: `pd.onlyFeedback(["myDAQ1/ai0", "myDAQ1/ai1"], "myDAQ1/ao1", transferFunct)`
+
 using a list of outputchannels: `pd.onlyFeedback("myDAQ1/ai0", ["myDAQ1/ao1", "myDAQ1/ao0"], transferFunct)`
 
 using optional arguments:
@@ -95,7 +96,4 @@ if __name__ == '__main__':
 	pd.begin()
 	pd.menu()
 	pd.end()	
-```
-pd.menu()
-pd.end()	
 ```
