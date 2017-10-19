@@ -18,7 +18,7 @@ pd.end()
 ### Documentation
 For every program you need to create a PyDAQ and use 4 required functions. One to set what operation or combination of operation you would like it to perform (acquire signal, generate a signal, do feedback). The begin function. A function to prevent the program for running the end function directly and the end function that closes down and resets the mydaq. There are also some extra functions available to set more options.
 
-Configuration options that configure what operation or combination of operations will be executed, you can use only one.
+Configuration options that configure what action they DAQ will perform, you can use only one.
 * [[onlyAquire()|onlyAquire()]]
 * [[onlyGen()|onlyGen()]]
 * [[AquireAndGen()|AquireAndGen()]]
