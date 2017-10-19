@@ -1,6 +1,6 @@
 begin()
 
-Checks configured actions and parameters for often made mistakes then start them. Everything started is executed parallel to the current code. Thus if the started action is aquireAndGen() with paramaters plot=False, saveData=False. The only thing that is started is the data aquisition and the signal generation. However if plot=True and saveData=True or these are not specified it starts the plot function and save function parallel the code in the current code.
+Checks configured actions and parameters for often made mistakes then start needed functions. Everything started is executed parallel to the current code. The functions only starts functions that are needed. For example if the parameter plot=False has been passed to the action then the plot function is not started by begin.
 
 **Parameters**
 
