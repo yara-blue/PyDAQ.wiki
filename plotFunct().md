@@ -7,7 +7,7 @@ This is a function created by the user and passed to [[onlyFeedback()|onlyFeedba
 
 **read_end** : _multiprocessing.Pipe_
 
-The reading side of a special pipe used to send data to this function from data acquisition. The data can be read by using `read_end.recv()`, this returns a _numpy array_ send here from data acquisition. You can check if data is available with `read_end.poll()` this returns _True_ if there is data. 
+The reading side of a special pipe used to send data to this function from data acquisition. The data can be read by using `read_end.recv()`, this returns a _numpy array_ of measured samples send here from the parallel running data acquisition. You can check if data is available with `read_end.poll()` this returns _True_ if there is data. 
 
 for more information on pipes see the python documentation  [[17.2.1.3. Exchanging objects between processes|https://docs.python.org/3.6/library/multiprocessing.html]]
 
