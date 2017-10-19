@@ -28,6 +28,10 @@ Optional functions that configure the shown plot and the output file.
 * [[setCustomPlot()|setCustomPlot()]]
 * [[setFileOptions()|setFileOptions()]]
 
+User made functions used as input by onlyFeedback and setCustomPlot.
+* [[transferFunct()|transferFunct()]]
+* [[plotFunct()|plotFunct()]]
+
 Required functions to start, keep running and stop the program. you must run these functions after the above.
 * [[begin()|begin()]]
 * [[menu()|menu()]]
