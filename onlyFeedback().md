@@ -13,6 +13,12 @@ Channels to acquire data from, as either a single string or a python list of str
 
 Channels to generate feedback signal(s) on, as either a single string or a python list of strings. For the mydaq the available input channels are: _myDAQ1/ao1_ and _myDAQ1/ao0_
 
+**transferFunct** : _function name_
+
+The name of the transfer function. The transfer function is ran every time a new data point is available. See  on how to create a transferefunction.
+
+This function needs The function needs to be defined in a scope accessible from the line where this 'onlyFeedback()' is. The function needs to have two arguments the first the 
+
 **plot** : _bool_
 
 Whether to show a live updating plot of the input signal(s), use [[setCustomPlot()|setCustomPlot()]] to pass a custom plot function for the live plot. Defaults to true.
