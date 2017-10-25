@@ -22,68 +22,68 @@ A numpy array of the current feedback, length is equal to the number of channels
 A useless but simple transfer function
 ```
 def transferFunct(buffer,lastFeedback):
-	if buffer[-1]<4: return np.array([6])
-	if buffer[-1]>6: return np.array([4])
-	return np.array([3])
+    if buffer[-1]<4: return np.array([6])
+    if buffer[-1]>6: return np.array([4])
+    return np.array([3])
 ```
 A transfer function that increases the feedback if we are under the target and decreases below the target (this is a really bad but simple way of doing feedback)
 ```
-def transferFunct(buffer, lastFeedback):
-	V = buffer[-1]
-	R = V/((5-V)/1000)
-	print("V: ",V,"R: ",R)
-	if(R > 822.5):
-		feedbackSig = lastFeedback + 0.1
-	else:
-		feedbackSig = lastFeedback - 0.1
-	print("feedbackSig:",feedbackSig)
-	return feedbackSig
+def transferFunct(buffer, feedbackSig):
+    lenEven = len(buffer)//2*2
+    V = buffer.access()[lenEven-2]
+    R = V/((5-V)/1000)
+    if(R > 822.5):
+        feedbackSig[0] += 0.1
+    else:
+         feedbackSig[0] += 0.1
+    feedbackSig = np.clip(feedbackSig, -10, 10)
+    return feedbackSig
 ```
 
 ### Complete examples
 ```
-import pyMyDAQ as pd
+import pydaq
 import numpy as np
 
 def transferFunct(buffer,lastFeedback):
-	if buffer[-1]<4: return np.array([6])
-	if buffer[-1]>6: return np.array([4])
-	return np.array([3])
-	
+    if buffer[-1]<4: return np.array([6])
+    if buffer[-1]>6: return np.array([4])
+    return np.array([3])
+
 if __name__ == '__main__':
-	pd = pd.PyDAQ()
+    pd = pydaq.PyDAQ()
 
-	#configure
-	pd.setFileOptions(name="testData", format="csv")
-	pd.onlyFeedback("myDAQ1/ai0","myDAQ1/ao0",transferFunct,samplerate=100)
+    #configure
+    pd.setFileOptions(name="testData", format="csv")
+    pd.onlyFeedback("myDAQ1/ai0","myDAQ1/ao0",transferFunct,samplerate=100)
 
-	pd.begin()
-	pd.menu()
-	pd.end()	
+    pd.begin()
+    pd.menu()
+    pd.end()	
 ```
 ```
-import pyMyDAQ as pd
+import pydaq
 import numpy as np
 
 def transferFunct(buffer, feedbackSig):
-	V = buffer.access()[-1]
-	R = V/((5-V)/1000)
-	print("V: ",V,"R: ",R)
-	if(R > 822.5):
-		feedbackSig += 0.1
-	else:
-		feedbackSig -= 0.1
-	print("feedbackSig:",feedbackSig)
-	return feedbackSig
-	
+    lenEven = len(buffer)//2*2
+    V = buffer.access()[lenEven-2]
+    R = V/((5-V)/1000)
+    if(R > 822.5):
+        feedbackSig[0] += 0.1
+    else:
+         feedbackSig[0] += 0.1
+    feedbackSig = np.clip(feedbackSig, -10, 10)
+    return feedbackSig
+
 if __name__ == '__main__':
-	pd = pd.PyDAQ()
+    pd = pydaq.PyDAQ()
 
-	#configure
-	pd.setFileOptions(name="testData", format="csv")
-	pd.onlyFeedback("myDAQ1/ai0","myDAQ1/ao0",transferFunct,samplerate=100)
+    #configure
+    pd.setFileOptions(name="testData", format="csv")
+    pd.onlyFeedback("myDAQ1/ai0","myDAQ1/ao0",transferFunct,samplerate=100)
 
-	pd.begin()
-	pd.menu()
-	pd.end()	
+    pd.begin()
+    pd.menu()
+    pd.end()
 ```
