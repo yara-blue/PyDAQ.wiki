@@ -7,7 +7,7 @@ sets the name and format for the file the acquired data is written to.
 
 **name** : _string_
 
-Name you want the output file to have. Use a filename that is compatible with your OS (No special characters allowed on windows for example). If the file exists new data will be appended at the end. Defaults to "data".
+Name or relative path you want the output file to have. Use a filename that is compatible with your OS (No special characters allowed on windows for example). Defaults to "data".
 
 
 **format** : _string_
