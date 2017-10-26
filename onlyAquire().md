@@ -63,8 +63,8 @@ if __name__ == '__main__':
 
     #configure
     pd.onlyAquire(["myDAQ1/ai0", "myDAQ1/ai1"], 
-    samplerate=800, maxMeasure=2, minMeasure=-2,
-    plot=True, saveData=True)
+                  samplerate=800, maxMeasure=2, minMeasure=-2,
+                  plot=True, saveData=True)
 
     pd.begin()
     pd.menu()
