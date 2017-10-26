@@ -9,6 +9,8 @@ This is a function created by the user and passed to [[setCustomPlot()|setCustom
 
 The reading side of a special pipe used to send data to this function from data acquisition. The data can be read by using `read_end.recv()`, this returns a _numpy array_ of samples send here by the parallel running data acquisition code. You can check if data is available with `read_end.poll()` this returns _True_ if there is data. 
 
+The numpy array is orderd with 
+
 for more information on pipes see the python documentation  [[17.2.1.3. Exchanging objects between processes|https://docs.python.org/3.6/library/multiprocessing.html]]
 
 **stop** : _multiprocessing.Event_
