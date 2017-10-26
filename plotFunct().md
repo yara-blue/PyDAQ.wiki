@@ -18,6 +18,10 @@ A special Boolean that is shared by all parallel functions in PyDAQ, if the prog
 ### Examples of custom plot functions:
 This is a slightly modified version of the default plotfunction as in plotThread.py used by pyMyDAQ when plotFunct() is not used. The original also has bufferLen and nChannelsInData as arguments and adapts to the operation and number of channels that are being used. It uses waitForData, setupLivePlot, updateLivePlot from plotThread and circularNumpyBuffer from circBuff. 
 ```
+import numpy as np
+import pydaq.plotThread as pdPlot
+import matplotlib.pyplot as plt
+
 def plotFunct(read_end, stop):
     #this buffer is used to keep the last 10000 points
     #that have been send from the mydaq for plotting
