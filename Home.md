@@ -4,15 +4,20 @@ Welcome to the PyDAQ wiki! This module provides a high level interface to the my
 ```
 //This example reads data on input channel 1 and 2 of a mydaq it saves
 //the data in a csv file called testData.
-pd = pd.PyDAQ()
+import pydaq
+import numpy as np
+if __name__ == '__main__':
 
-#configure
-pd.setFileOptions(name="testData", format="csv")
-pd.onlyAquire(["myDAQ1/ai1", "myDAQ1/ai0"])
+    pd = pydaq.PyDAQ()
 
-pd.begin()
-pd.menu()
-pd.end()	
+    #configure
+    pd.onlyAquire(["myDAQ1/ai0", "myDAQ1/ai1"], 
+       samplerate=800, maxMeasure=2, minMeasure=-2,
+       plot=True, saveData=True)
+
+    pd.begin()
+    pd.menu()
+    pd.end()
 ```
 
 ### Documentation
