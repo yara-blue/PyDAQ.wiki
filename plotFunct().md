@@ -1,6 +1,6 @@
 plotFunct(read_end, stop)
 
-This is a function created by the user and passed to [[onlyFeedback()|onlyFeedback()]]. It is executed parallel to the rest of the program. It gets its data from a special data pipe from the data acquisition. If the pipe is not read by the custom plot function the data acquisition will fail when the pipe is full.
+This is a function created by the user and passed to [[setCustomPlot()|setCustomPlot()]]. It is executed parallel to the rest of the program. It gets its data from a special data pipe from the data acquisition. If the pipe is not read by the custom plot function the data acquisition will fail when the pipe is full.
 
 ***
 **Parameters**
