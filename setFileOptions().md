@@ -12,7 +12,17 @@ Name you want the output file to have. Use a filename that is compatible with yo
 
 **format** : _string_
 
-Format of the data file, future versions of PyDAQ may expand the file types at the moment the only choice and default is "csv".
+Format of the data file, future versions of PyDAQ may expand the file types at the moment the only choice and default is "csv". You can specify a custom delimiter.
+
+**overwrite** : _boolean_
+
+Determines the behavior when a file with the given path already exists. If true the existing file is overwritten, if false it will be opened and new data will be appended to it. Default is "False".
+
+**delimiter** : _string_
+
+Character used to separate columns, Default is " ,".
+
+
 ***
 ### Complete example
 
