@@ -21,11 +21,13 @@ Whether to save the data to a file, use [[setFileOptions()|setFileOptions()]] to
 
 The sample-rate or frequency in number of measurements per second. Defaults to 1000.
 
-**maxMeasure** : _number_ or _list of 2 numbers_
+**maxMeasure** : _number_ or two _lists of #channels numbers_
 
-The maximum value expected to measure. You can always pass a single number however if acquiring from 2 channels a list of two numbers can be passed. The order of the numbers corresponds with the order of the channels in the first argument. A smaller range between min and max-measure gives more accurate readings. Defaults to 10. 
+The maximum value expected to measure and generate. You can always pass a single number or specify the value for each channel. When specifying for all channels give a list of lists 
 
-**minMeasure** : _number_ or _list of 2 numbers_
+do so by The order of the numbers corresponds with the order of the channels in the first argument. A smaller range between min and max-measure gives more accurate readings. Defaults to 10. 
+
+**minMeasure** : _number_ or two _lists of #channels numbers_
 
 The minimum value expected to measure. You can always pass a single number however if acquiring from 2 channels a list of two numbers can be passed. The order of the numbers corresponds with the order of the channels in the first argument. Defaults to -10. 
 
