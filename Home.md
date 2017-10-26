@@ -6,8 +6,8 @@ Welcome to the PyDAQ wiki! This module provides a high level interface to the my
 //the data in a csv file called testData.
 import pydaq
 import numpy as np
-if __name__ == '__main__':
 
+if __name__ == '__main__':
     pd = pydaq.PyDAQ()
 
     #configure
