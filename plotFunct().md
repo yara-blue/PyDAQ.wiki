@@ -15,7 +15,7 @@ for more information on pipes see the python documentation  [[17.2.1.3. Exchangi
 
 **stop** : _multiprocessing.Event_
 
-A special Boolean that is shared by all parallel functions in PyDAQ, if the program shuts down it is set to true. You can make your plot function close with the rest of the program by checking every once in a while if it is still false. You check that by using `stop.is_set()` this returns true if stop is still true and false if not. An easy way to make your function close with the rest of the program is by using `while(not stop.is_set()):` instead of `while(True):`.
+A special Boolean that is shared by all parallel functions in PyDAQ that cant be used as a Boolean directly, to read it you have to use _stop.is_set()_. On program end (specifically when the [[end()|end()]] function runs) stop is set to True. You can make your plot function close with the rest of the program by checking every once in a while if it is still false. You check that by using `stop.is_set()` this returns true if stop is still true and false if not. An easy way to make your function close with the rest of the program is by using `while(not stop.is_set()):`.
 ***
 ### Examples of custom plot functions:
 This is a slightly modified version of the default plotfunction as in plotThread.py used by pyMyDAQ when plotFunct() is not used. The original also has bufferLen and nChannelsInData as arguments and adapts to the operation and number of channels that are being used. It uses waitForData, setupLivePlot, updateLivePlot from plotThread and circularNumpyBuffer from circBuff. 
